@@ -1,0 +1,36 @@
+{{meta}}
+{
+  "slug": "your-article-slug",
+  "title": "Keyword-Rich Title Under 60 Characters",
+  "description": "A unique 120 to 160 character summary that makes people want to click. Include the main keyword once.",
+  "category": "tips-guides",
+  "date": "2026-01-01",
+  "modified": "2026-01-01"
+}
+{{/meta}}
+<!--
+  HOW TO ADD AN ARTICLE
+  1. Copy this file to src/blog/<slug>.html (files starting with "_" are ignored by the build).
+  2. Fill in the meta block above. "category" must be a slug from blogCategories in site.config.json.
+  3. Write the body below. Rules for good SEO and a working page:
+     - Do NOT write an <h1>; the template adds it from "title".
+     - Give every <h2> an id ("<h2 id='steps'>"): a table of contents and anchor links are built from them.
+     - Link to 2 to 3 other articles or tools with descriptive link text.
+     - An in-content ad is inserted before the 3rd <h2> automatically. Place it yourself with {{ad:content}}.
+     - Use <div class="table-wrap"><table>...</table></div> for tables and <div class="callout"> for tips.
+     - Avoid inline style="" attributes: the default Content-Security-Policy blocks them.
+  4. Run "npm run build". Article schema, breadcrumbs, canonical, Open Graph, sitemap entry,
+     category listing, related posts and the "Test your speed" call-to-action are generated for you.
+-->
+<p>Open with 2 or 3 sentences that answer the search intent directly, then expand below.</p>
+
+<h2 id="first-section">First section heading</h2>
+<p>Body text.</p>
+
+<h2 id="second-section">Second section heading</h2>
+<ul>
+  <li>Short, scannable points.</li>
+</ul>
+
+<h2 id="third-section">Third section heading</h2>
+<p>Finish with a clear next step and a link to the <a href="/speed-test/">speed test</a>.</p>

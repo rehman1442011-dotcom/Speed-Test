@@ -1,0 +1,64 @@
+{{meta}}
+{
+  "path": "/",
+  "title": "NetSpeedCheck: Free Internet Speed Test (Download, Upload, Ping)",
+  "rawTitle": true,
+  "description": "Test your internet speed in seconds. NetSpeedCheck measures real download, upload, ping and jitter. Free, no sign-up, works on any device.",
+  "layout": "home",
+  "features": ["speedtest", "tools"],
+  "priority": "1.0",
+  "changefreq": "weekly"
+}
+{{/meta}}
+<section class="container hero">
+  <span class="eyebrow">Free internet speed test</span>
+  <h1>How fast is <span class="grad-text">your internet?</span></h1>
+  <p class="lead">Measure your real download speed, upload speed, ping and jitter in about 30 seconds. No sign-up, no fake numbers.</p>
+</section>
+
+<section class="container" aria-label="Speed test">
+  {{widget:speedtest}}
+</section>
+
+<section class="container section" aria-labelledby="tools-h">
+  <div class="section-head">
+    <h2 id="tools-h">Know your connection</h2>
+    <p class="muted">Your public IP address, ISP, connection status and the network details your browser can share.</p>
+  </div>
+  {{widget:tools}}
+</section>
+
+<section class="container section" aria-labelledby="why-h">
+  <div class="section-head">
+    <h2 id="why-h">Built to be trustworthy</h2>
+    <p class="muted">Every number on this site comes from a real measurement.</p>
+  </div>
+  <div class="card-grid cols-3">
+    <div class="card"><div class="feature-icon" aria-hidden="true">⚡</div><h3>Real measurements</h3><p class="muted">Download and upload run over several parallel connections to a global edge network. Nothing is estimated, randomized or simulated.</p></div>
+    <div class="card"><div class="feature-icon" aria-hidden="true">🔒</div><h3>No account needed</h3><p class="muted">We don't ask you to sign up. Your recent results are saved only in your own browser, and you can clear them any time.</p></div>
+    <div class="card"><div class="feature-icon" aria-hidden="true">📱</div><h3>Works on every device</h3><p class="muted">Phones, tablets, laptops and desktops. Nothing to install, just open the page in any modern browser.</p></div>
+  </div>
+</section>
+
+<div class="container">{{ad:content}}</div>
+
+<section class="container section" aria-labelledby="how-h">
+  <div class="section-head">
+    <h2 id="how-h">How the test works</h2>
+  </div>
+  <div class="card-grid cols-3">
+    <div class="card"><h3>1. Ping and jitter</h3><p class="muted">We send a series of tiny requests to the nearest test server and time each round trip. The median is your ping, and the variation between requests is your jitter.</p></div>
+    <div class="card"><h3>2. Download</h3><p class="muted">Several streams pull data at once for about 10 seconds. The first moments are excluded so the TCP ramp-up doesn't drag the result down.</p></div>
+    <div class="card"><h3>3. Upload</h3><p class="muted">Your browser then sends random data to the server over parallel connections for about 10 seconds, measured the same way.</p></div>
+  </div>
+  <p class="note note-center">Tip: for the most accurate result, close other apps and downloads, pause streaming on other devices, and ideally test over a cable or close to your router.</p>
+</section>
+
+<section class="container section" aria-labelledby="blog-h">
+  <div class="section-head">
+    <h2 id="blog-h">Learn more about internet speed</h2>
+    <p class="muted">Short, practical guides from the NetSpeedCheck blog.</p>
+  </div>
+  {{blog:latest}}
+  <p class="center-actions"><a class="btn btn-ghost" href="/blog/">View all articles</a></p>
+</section>

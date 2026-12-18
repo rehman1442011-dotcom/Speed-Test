@@ -1,0 +1,53 @@
+{{meta}}
+{
+  "slug": "what-is-ping-and-jitter",
+  "title": "What Is Ping and Jitter? Latency Explained Simply",
+  "description": "Ping measures delay and jitter measures how much that delay varies. Learn what good numbers look like for gaming and calls, and how to improve them.",
+  "category": "speed-basics",
+  "date": "2026-12-17"
+}
+{{/meta}}
+<p>Speed gets the headlines, but two other numbers decide how smooth the internet <em>feels</em>: ping and jitter. They are especially important for online games, video calls and anything in real time.</p>
+
+<h2 id="ping">What is ping?</h2>
+<p>Ping, also called <strong>latency</strong>, is the time in milliseconds (ms) it takes for a small piece of data to travel from your device to a server and back. A ping of 20 ms means the round trip took one fiftieth of a second. Lower is better.</p>
+<p>Ping depends mostly on distance, the type of connection and how busy your network is. Fibre and cable usually have lower latency than mobile or satellite connections. A cable usually beats WiFi.</p>
+
+<h2 id="jitter">What is jitter?</h2>
+<p>Jitter is how much your ping <em>changes</em> from one moment to the next. If your ping is steadily 30 ms, jitter is near zero. If it jumps between 20 ms and 120 ms, jitter is high, even though the average looks fine. NetSpeedCheck reports jitter as the average difference between consecutive pings.</p>
+
+<h2 id="packet-loss">What about packet loss?</h2>
+<p>Packet loss is the share of data that never arrives. Even 1 to 2 per cent can cause glitchy calls and rubber-banding in games. Our <a href="/ping-test/">ping test</a> shows loss alongside ping and jitter.</p>
+
+<h2 id="good">What are good numbers?</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Measure</th><th>Excellent</th><th>Acceptable</th><th>Problem</th></tr></thead>
+  <tbody>
+    <tr><td>Ping</td><td>Under 20 ms</td><td>20 to 100 ms</td><td>Over 100 ms</td></tr>
+    <tr><td>Jitter</td><td>Under 5 ms</td><td>5 to 30 ms</td><td>Over 30 ms</td></tr>
+    <tr><td>Packet loss</td><td>0%</td><td>Under 1%</td><td>Over 1%</td></tr>
+  </tbody>
+</table></div>
+<p class="note">These are common rules of thumb. Fast-paced games want the low end; web browsing barely notices anything below 100 ms.</p>
+
+<h2 id="matters">Why they matter more than speed for some things</h2>
+<ul>
+  <li><strong>Gaming:</strong> a 1 Gbps connection with 150 ms ping still feels laggy. Games send tiny packets, so latency matters more than bandwidth.</li>
+  <li><strong>Video calls:</strong> high jitter makes audio robotic and video freeze, even with plenty of Mbps.</li>
+  <li><strong>Streaming:</strong> buffers hide most latency, so speed matters more than ping here.</li>
+</ul>
+
+{{ad:content}}
+
+<h2 id="improve">How to improve ping and jitter</h2>
+<ol>
+  <li>Use an Ethernet cable instead of WiFi.</li>
+  <li>Pause big downloads, backups and streams while gaming or on calls.</li>
+  <li>Restart your router, and keep its firmware updated.</li>
+  <li>Choose game servers that are geographically close to you.</li>
+  <li>Move closer to the router, or switch to 5 GHz or 6 GHz WiFi.</li>
+  <li>Ask your provider about line faults if ping spikes at all hours.</li>
+</ol>
+
+<h2 id="measure">Measure yours</h2>
+<p>Run our <a href="/ping-test/">ping test</a> for a live graph, or the full <a href="/speed-test/">speed test</a>. Web-based tools time small HTTPS requests rather than ICMP ping, so numbers can be slightly higher than the command-line <code>ping</code> tool. For more on slow connections, see <a href="/blog/why-is-my-wifi-slow/">Why is my WiFi slow?</a></p>

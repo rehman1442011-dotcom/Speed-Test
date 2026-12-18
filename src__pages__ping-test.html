@@ -1,0 +1,44 @@
+{{meta}}
+{
+  "path": "/ping-test/",
+  "title": "Ping Test: Check Latency, Jitter & Packet Loss",
+  "rawTitle": true,
+  "crumbTitle": "Ping Test",
+  "description": "Free online ping test. Measure your latency, jitter and packet loss live with a real-time graph. Find out if your connection is good for gaming and calls.",
+  "layout": "sidebar",
+  "features": ["ping"],
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "faq": [
+    { "q": "What is a good ping?", "a": "Under 20 ms is excellent, 20 to 50 ms is good for almost everything including gaming, 50 to 100 ms is fine for browsing and video calls, and over 100 ms is noticeably laggy for fast-paced games." },
+    { "q": "Is this the same as the ping command?", "a": "No. The command line ping uses ICMP packets. Web pages cannot send ICMP, so this test times small HTTPS requests to the test server. Results are usually a few milliseconds higher than an ICMP ping to the same location." },
+    { "q": "What does packet loss mean here?", "a": "It is the percentage of test requests that did not complete in time. Any sustained loss usually points to a weak WiFi signal, a faulty cable or a congested network." },
+    { "q": "How do I lower my ping?", "a": "Use a wired connection, stop heavy uploads or downloads on your network, move closer to the router, and choose game servers near you. See our WiFi guide for more." }
+  ]
+}
+{{/meta}}
+<header class="hero">
+  <span class="eyebrow">Ping Test</span>
+  <h1>Ping, jitter &amp; <span class="grad-text">packet loss</span></h1>
+  <p class="lead">Send a series of live latency checks and watch your connection's stability on a real-time graph.</p>
+</header>
+
+{{widget:ping}}
+
+{{ad:content}}
+
+<section class="section prose" aria-labelledby="meaning-h">
+  <h2 id="meaning-h">What the numbers mean</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ping</th><th>Rating</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>Under 20 ms</td><td>Excellent</td><td>Competitive gaming, live trading, music collaboration</td></tr>
+      <tr><td>20 to 50 ms</td><td>Good</td><td>Online games, video calls, streaming</td></tr>
+      <tr><td>50 to 100 ms</td><td>Fair</td><td>Browsing, calls, casual games</td></tr>
+      <tr><td>Over 100 ms</td><td>Poor</td><td>Browsing works; real-time apps feel delayed</td></tr>
+    </tbody>
+  </table></div>
+  <p>Jitter is the average change between consecutive pings. Keep it under about 30 ms for clear voice and video calls, and as low as possible for gaming. Learn more in <a href="/blog/what-is-ping-and-jitter/">What is ping and jitter?</a></p>
+  <h2 id="faq-h">Ping test FAQ</h2>
+  {{faq}}
+</section>

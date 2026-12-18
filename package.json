@@ -1,0 +1,17 @@
+{
+  "name": "netspeedcheck",
+  "version": "1.0.0",
+  "description": "NetSpeedCheck - static internet speed test website (no runtime dependencies)",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools__build.js",
+    "start": "node tools__build.js && node tools__serve.js",
+    "serve": "node tools__serve.js",
+    "dev:backend": "node tools__dev-speed-server.js",
+    "flat": "node tools__make-flat.js"
+  }
+}

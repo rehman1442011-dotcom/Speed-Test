@@ -1,0 +1,39 @@
+{{meta}}
+{
+  "path": "/about/",
+  "title": "About Us",
+  "crumbTitle": "About Us",
+  "description": "NetSpeedCheck is a free internet speed test built on real measurements. Learn how our test works, what we measure and our commitment to honest results.",
+  "webPageType": "AboutPage",
+  "priority": "0.4",
+  "changefreq": "yearly",
+  "modified": "2026-12-18"
+}
+{{/meta}}
+<h1>About {{site.name}}</h1>
+<p>{{site.name}} is a free tool that tells you how fast your internet connection really is. We built it because many speed tests are cluttered, slow to load or hard to trust. Ours is fast, clear and honest about what it measures.</p>
+
+<h2>What we measure</h2>
+<ul>
+  <li><strong>Download speed</strong> in megabits per second (Mbps).</li>
+  <li><strong>Upload speed</strong> in Mbps.</li>
+  <li><strong>Ping</strong>, the round-trip delay to a test server, in milliseconds.</li>
+  <li><strong>Jitter</strong>, how much that delay varies, in milliseconds.</li>
+</ul>
+
+<h2>How the test works</h2>
+<p>When you press Start, your browser talks to a speed test server on a global network. It sends small requests to measure latency, downloads data over several parallel connections, then uploads data the same way. We count the bytes that actually move and divide by the time taken, skipping the first moments while the connection ramps up. There are no pre-set values, random numbers or simulated results anywhere in the process.</p>
+
+<h2>Our principles</h2>
+<ul>
+  <li><strong>Honest results.</strong> If the test server can't be reached, we show an error instead of a made-up number.</li>
+  <li><strong>Privacy first.</strong> No account is needed, and your test history is stored only in your own browser. Read our <a href="/privacy-policy/">Privacy Policy</a>.</li>
+  <li><strong>Clear limits.</strong> A website can't read your WiFi password or signal strength, and we don't pretend otherwise.</li>
+  <li><strong>Plain language.</strong> Our <a href="/blog/">blog</a> explains speed, ping and WiFi without jargon.</li>
+</ul>
+
+<h2>A note on accuracy</h2>
+<p>Any browser-based speed test measures the path between your device and one test server. Results vary with your WiFi, device, other network activity and server distance, so treat them as a reliable snapshot rather than a guarantee of your ISP's maximum capacity.</p>
+
+<h2>Get in touch</h2>
+<p>Questions, feedback or a problem with the test? Visit our <a href="/contact/">contact page</a> or email <a href="mailto:{{site.email}}">{{site.email}}</a>.</p>

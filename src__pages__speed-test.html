@@ -1,0 +1,60 @@
+{{meta}}
+{
+  "path": "/speed-test/",
+  "title": "Internet Speed Test: Check Download, Upload & Ping",
+  "rawTitle": true,
+  "crumbTitle": "Internet Speed Test",
+  "description": "Run a free internet speed test. See your real download and upload speed in Mbps, plus ping and jitter, with a live speedometer. No sign-up needed.",
+  "layout": "sidebar",
+  "features": ["speedtest", "tools"],
+  "schema": ["WebApplication"],
+  "priority": "0.9",
+  "changefreq": "weekly",
+  "faq": [
+    { "q": "How does NetSpeedCheck measure my internet speed?", "a": "Your browser downloads and uploads real data over several parallel connections to a global test server for about 10 seconds in each direction. Speed is the amount of data actually transferred divided by the time, after a short warm-up period. Ping and jitter come from timing a series of small requests." },
+    { "q": "Why is my result different from my ISP's advertised speed?", "a": "Advertised speeds are usually maximums. Real results depend on WiFi quality, your device, other people using the connection, the distance to the test server and network congestion. Testing over a cable close to your router gives the closest comparison." },
+    { "q": "How much data does a speed test use?", "a": "It depends on your speed, because the test runs for a fixed time. As a rough rule, each direction transfers about 1.25 MB for every 1 Mbps of speed over a 10-second run, so a 100 Mbps connection uses around 125 MB to download and 125 MB to upload. The exact amount used is shown after each test." },
+    { "q": "Why is my upload speed lower than my download speed?", "a": "Most home connections, especially cable and DSL, are designed with much more download than upload capacity because people mostly consume content. Fibre connections are often symmetric." },
+    { "q": "What is a good internet speed?", "a": "For most households, 100 Mbps download is comfortable for streaming, video calls and browsing at the same time. Gamers should also watch ping and jitter, not just speed. Our guide to a good internet speed explains this in detail." }
+  ]
+}
+{{/meta}}
+<header class="hero">
+  <span class="eyebrow">Internet Speed Test</span>
+  <h1>Test your <span class="grad-text">internet speed</span></h1>
+  <p class="lead">Press Start to measure download, upload, ping and jitter against the nearest server.</p>
+</header>
+
+{{widget:speedtest}}
+
+<div class="section">{{widget:history}}</div>
+
+{{ad:content}}
+
+<section class="section prose" aria-labelledby="read-h">
+  <h2 id="read-h">How to read your results</h2>
+  <ul>
+    <li><strong>Download speed (Mbps)</strong> is how fast data reaches your device. It matters for streaming, browsing, downloads and game updates.</li>
+    <li><strong>Upload speed (Mbps)</strong> is how fast you can send data. It matters for video calls, cloud backups and sharing large files.</li>
+    <li><strong>Ping (ms)</strong> is the delay for a signal to reach the server and come back. Lower is better, especially for gaming and calls.</li>
+    <li><strong>Jitter (ms)</strong> is how much that delay varies from one moment to the next. High jitter causes choppy calls and stuttering games.</li>
+  </ul>
+  <p>New to these terms? Read <a href="/blog/what-is-a-good-internet-speed/">what is a good internet speed</a>, <a href="/blog/download-speed-vs-upload-speed/">download vs upload speed</a> and <a href="/blog/what-is-ping-and-jitter/">what ping and jitter mean</a>.</p>
+
+  <h2 id="accurate-h">Tips for an accurate test</h2>
+  <ol>
+    <li>Connect your device to the router with an Ethernet cable if you can, or stand close to the router.</li>
+    <li>Pause downloads, backups and streaming on all devices.</li>
+    <li>Close other browser tabs and turn off any VPN while testing.</li>
+    <li>Run the test two or three times and compare. Look at the typical result, not a single outlier.</li>
+  </ol>
+  <p class="note">A browser-based test measures speed between your device and one test server. It cannot see your ISP's full capacity or the speed to every website, and results can be lower than native apps on very fast (multi-gigabit) connections.</p>
+
+  <h2 id="tools-h">Your connection details</h2>
+</section>
+{{widget:tools}}
+
+<section class="section prose" aria-labelledby="faq-h">
+  <h2 id="faq-h">Frequently asked questions</h2>
+  {{faq}}
+</section>

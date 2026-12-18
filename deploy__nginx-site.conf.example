@@ -1,0 +1,57 @@
+# Example nginx config for serving the built site (dist/) on your own VPS.
+# Copy dist/ to /var/www/netspeedcheck, then adapt and enable this file. Use certbot for HTTPS.
+
+server {
+    listen 80;
+    server_name netspeedcheck.com www.netspeedcheck.com;
+    return 301 https://www.netspeedcheck.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name www.netspeedcheck.com;
+    # ssl_certificate     /etc/letsencrypt/live/www.netspeedcheck.com/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/www.netspeedcheck.com/privkey.pem;
+
+    root /var/www/netspeedcheck;
+    index index.html;
+    error_page 404 /404.html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml application/xml;
+
+    # Security headers. Copy the Content-Security-Policy value from dist/_headers (generated for your config).
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    # add_header Content-Security-Policy "...paste from dist/_headers...";
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Assets carry a content hash (?v=...) so they can be cached for a year.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        # repeat the security headers here: add_header in a location replaces the parent's
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+}
+
+# ---------------------------------------------------------------------------
+# OPTIONAL: self-hosted LibreSpeed backend WITHOUT Caddy (nginx -> docker container on 127.0.0.1:8080)
+# server {
+#     listen 443 ssl http2;
+#     server_name speed.yourdomain.com;
+#     client_max_body_size 16m;       # uploads are up to 7 MB
+#     location / {
+#         proxy_pass http://127.0.0.1:8080;
+#         proxy_http_version 1.1;
+#         proxy_buffering off;          # stream downloads
+#         proxy_request_buffering off;  # stream uploads
+#         gzip off;                     # never compress test data
+#     }
+# }

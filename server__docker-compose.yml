@@ -1,0 +1,41 @@
+# Self-hosted speed test backend: LibreSpeed (backend mode) behind Caddy with automatic HTTPS.
+#
+#   1. Point a DNS A/AAAA record (e.g. speed.yourdomain.com) at this server.
+#   2. cp .env.example .env   and set SPEED_DOMAIN.
+#   3. docker compose up -d
+#   4. Check:  curl -i https://speed.yourdomain.com/empty.php
+#      -> HTTP 200 and an "access-control-allow-origin: *" header.
+#   5. Add the server to site.config.json (see README, "Speed test server") and rebuild.
+#
+# Ports 80 and 443 must be reachable (Caddy needs them to obtain certificates).
+services:
+  librespeed:
+    image: ghcr.io/librespeed/speedtest:latest
+    container_name: librespeed
+    restart: always
+    environment:
+      MODE: backend            # test endpoints only (garbage.php, empty.php, getIP.php); no UI
+      # IPINFO_APIKEY: ""      # optional; only used by getIP.php. NetSpeedCheck does not need it.
+    expose:
+      - "8080"                 # container port; only Caddy can reach it
+
+  caddy:
+    image: caddy:2
+    container_name: speed-caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"          # HTTP/3
+    environment:
+      SPEED_DOMAIN: ${SPEED_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - librespeed
+
+volumes:
+  caddy_data:
+  caddy_config:

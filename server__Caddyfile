@@ -1,0 +1,16 @@
+# HTTPS reverse proxy for the LibreSpeed backend.
+# Important for accurate results: no response compression and no response buffering.
+{$SPEED_DOMAIN} {
+	# flush_interval -1 streams download data immediately instead of buffering it
+	reverse_proxy librespeed:8080 {
+		flush_interval -1
+	}
+
+	# Upload payloads from NetSpeedCheck are at most 7 MB; allow some headroom.
+	request_body {
+		max_size 16MB
+	}
+
+	# Do NOT add "encode gzip zstd" here: compressing random speed-test data wastes CPU and skews results.
+	header -Server
+}

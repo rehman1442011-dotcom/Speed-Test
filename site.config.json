@@ -1,0 +1,51 @@
+{
+  "name": "NetSpeedCheck",
+  "tagline": "Free, accurate internet speed test",
+  "siteUrl": "https://www.netspeedcheck.com",
+  "language": "en",
+  "contactEmail": "hello@netspeedcheck.com",
+  "contactFormEndpoint": "",
+  "twitterHandle": "",
+  "themeColor": "#0b0f1e",
+
+  "speedTest": {
+    "servers": [
+      {
+        "id": "cloudflare",
+        "name": "Cloudflare Global Network (nearest edge)",
+        "type": "cloudflare",
+        "url": "https://speed.cloudflare.com"
+      }
+    ],
+    "downloadSeconds": 10,
+    "uploadSeconds": 10,
+    "graceSeconds": 1.5,
+    "downloadStreams": 6,
+    "uploadStreams": 4,
+    "pingSamples": 12,
+    "pingPageSamples": 25
+  },
+
+  "ipLookup": ["cloudflare-meta", "ipwho"],
+
+  "ads": {
+    "mode": "placeholder",
+    "adsenseClient": "",
+    "slots": { "header": "", "sidebar": "", "content": "", "footer": "" }
+  },
+
+  "blogCategories": [
+    { "slug": "speed-basics", "name": "Speed Basics", "description": "Plain-English explanations of speed, latency and bandwidth." },
+    { "slug": "wifi-troubleshooting", "name": "WiFi & Troubleshooting", "description": "Find out why your connection is slow and how to fix it." },
+    { "slug": "tips-guides", "name": "Tips & Guides", "description": "Practical, step-by-step guides to get more from your internet." }
+  ],
+
+  "nav": [
+    { "label": "Speed Test", "href": "/speed-test/" },
+    { "label": "Ping Test", "href": "/ping-test/" },
+    { "label": "WiFi Guide", "href": "/wifi-speed-guide/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}
