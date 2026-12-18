@@ -98,7 +98,7 @@ const publicConfig = {
   name: CFG.name, siteUrl: CFG.siteUrl, contactEmail: CFG.contactEmail,
   contactFormEndpoint: CFG.contactFormEndpoint || '',
   speedTest: CFG.speedTest, ipLookup: CFG.ipLookup,
-  ads: { mode: CFG.ads.mode, adsenseClient: CFG.ads.adsenseClient || '' }
+  ads: { mode: CFG.ads.mode, adsenseClient: CFG.ads.adsenseClient || '', custom: CFG.ads.mode === 'custom' ? CFG.ads.custom : undefined }
 };
 fs.writeFileSync(path.join(OUT, 'assets/js/config.js'), 'window.NSC_CONFIG = ' + JSON.stringify(publicConfig, null, 2) + ';\n');
 
@@ -111,9 +111,20 @@ const FEATURE_SCRIPTS = {
 
 /* -------------------------------------------------------------------- ads */
 const AD_LABEL = { header: 'Header banner · 728×90 / 320×100', sidebar: 'Sidebar · 300×250', content: 'In-content · 336×280', footer: 'Footer banner · 728×90 / 320×100' };
+if (CFG.ads.mode === 'custom') {
+  const units = (CFG.ads.custom || {}).units;
+  if (!Array.isArray(units) || !units.length) fail('ads.mode "custom" needs ads.custom.units in site.config.json');
+  units.forEach((u) => { if (!u.key || !u.width || !u.height || !Array.isArray(u.slots) || !/^https:\/\//.test(u.scriptSrc || '')) fail('Each ads.custom unit needs key, width, height, slots[] and an https scriptSrc'); });
+}
+
 function ad(slot) {
   const mode = CFG.ads.mode;
   if (mode === 'off') return '';
+  if (mode === 'custom') {
+    if (!CFG.ads.custom.units.some((u) => u.slots.includes(slot))) return '';
+    // Starts hidden; ads.js reveals it (and reserves its exact size) only if a unit fits this screen width.
+    return `<aside class="ad-slot ad-${slot} ad-custom" aria-label="Advertisement" data-ad="${slot}" hidden><span class="ad-label">Advertisement</span><div class="ad-frame-wrap" data-ad-wrap></div></aside>`;
+  }
   let inner;
   if (mode === 'adsense') {
     const id = CFG.ads.slots[slot];
@@ -365,7 +376,8 @@ function shell(meta, inner, crumbs) {
   const preconnect = (features.has('speedtest') || features.has('ping') || features.has('tools'))
     ? [...new Set(CFG.speedTest.servers.map((s) => origin(s.url)).filter(Boolean))].map((o) => `<link rel="preconnect" href="${o}" crossorigin>`).join('\n') : '';
   const robots = meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
-  const adsense = CFG.ads.mode === 'adsense' ? '<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>' : '';
+  const adsense = CFG.ads.mode === 'adsense' ? '<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>'
+    : CFG.ads.mode === 'custom' ? [...new Set(CFG.ads.custom.units.map((u) => origin(u.scriptSrc)))].map((o) => `<link rel="preconnect" href="${o}" crossorigin>`).join('\n') : '';
 
   return `<!doctype html>
 <html lang="${CFG.language}" data-theme="dark">
@@ -417,9 +429,16 @@ ${scripts.map((s) => `<script src="${v('assets/js/' + s)}" defer></script>`).joi
 `;
 }
 
+/** meta.noAds removes every ad slot from a page; meta.adSlots keeps only the listed slots. */
+function applyAdRules(html, meta) {
+  if (!meta.noAds && !meta.adSlots) return html;
+  const keep = new Set(meta.noAds ? [] : meta.adSlots);
+  return html.replace(/<aside class="ad-slot ad-(\w+)[^>]*>[\s\S]*?<\/aside>/g, (m, slot) => (keep.has(slot) ? m : ''));
+}
+
 function emit(meta, inner, crumbs) {
   if (!meta.path || !meta.title || !meta.description) fail(`Page is missing path/title/description: ${JSON.stringify(meta.path || meta.title)}`);
-  const html = shell(meta, inner, crumbs);
+  const html = applyAdRules(shell(meta, inner, crumbs), meta);
   const outFile = meta.path.endsWith('.html') ? meta.path.slice(1) : path.posix.join(meta.path.slice(1), 'index.html');
   const full = path.join(OUT, outFile);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -496,7 +515,7 @@ ${renderTokens(body, { meta: m })}
 
 /* 404 */
 emit({
-  path: '/404.html', title: 'Page not found', description: 'The page you are looking for does not exist. Run a free internet speed test or browse our guides.', noindex: true, layout: 'page'
+  path: '/404.html', title: 'Page not found', description: 'The page you are looking for does not exist. Run a free internet speed test or browse our guides.', noindex: true, noAds: true, layout: 'page'
 }, `<div class="container"><article class="prose page-body"><h1>Page not found</h1><p>Sorry, we could not find that page. It may have moved or never existed.</p><p><a class="btn btn-primary" href="/speed-test/">Run a speed test</a> <a class="btn btn-ghost" href="/blog/">Read the blog</a></p></article></div>`, null);
 
 /* ---------------------------------------------------- sitemap, robots, headers */
@@ -512,7 +531,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallo
 const connectSrc = new Set(["'self'", 'https://speed.cloudflare.com', 'https://ipwho.is']);
 CFG.speedTest.servers.forEach((s) => { const o = origin(s.url); if (o) connectSrc.add(o); });
 if (CFG.contactFormEndpoint) connectSrc.add(origin(CFG.contactFormEndpoint));
-const csp = CFG.ads.mode === 'adsense' ? '' :
+const csp = (CFG.ads.mode === 'adsense' || CFG.ads.mode === 'custom') ? '' :
   `  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${[...connectSrc].join(' ')}; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'\n`;
 fs.writeFileSync(path.join(OUT, '_headers'),
   `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n${csp}\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`);

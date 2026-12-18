@@ -7,7 +7,6 @@
   "contactFormEndpoint": "",
   "twitterHandle": "",
   "themeColor": "#0b0f1e",
-
   "speedTest": {
     "servers": [
       {
@@ -25,27 +24,77 @@
     "pingSamples": 12,
     "pingPageSamples": 25
   },
-
-  "ipLookup": ["cloudflare-meta", "ipwho"],
-
-  "ads": {
-    "mode": "placeholder",
-    "adsenseClient": "",
-    "slots": { "header": "", "sidebar": "", "content": "", "footer": "" }
-  },
-
-  "blogCategories": [
-    { "slug": "speed-basics", "name": "Speed Basics", "description": "Plain-English explanations of speed, latency and bandwidth." },
-    { "slug": "wifi-troubleshooting", "name": "WiFi & Troubleshooting", "description": "Find out why your connection is slow and how to fix it." },
-    { "slug": "tips-guides", "name": "Tips & Guides", "description": "Practical, step-by-step guides to get more from your internet." }
+  "ipLookup": [
+    "cloudflare-meta",
+    "ipwho"
   ],
-
+  "ads": {
+    "mode": "custom",
+    "adsenseClient": "",
+    "slots": {
+      "header": "",
+      "sidebar": "",
+      "content": "",
+      "footer": ""
+    },
+    "custom": {
+      "units": [
+        {
+          "key": "38482aa51a0409acbb2d138b37887ba0",
+          "scriptSrc": "https://bauval.org/22/38482aa51a0409acbb2d138b37887ba0",
+          "width": 728,
+          "height": 90,
+          "minWidth": 768,
+          "slots": [
+            "header",
+            "footer"
+          ]
+        }
+      ],
+      "sandbox": true
+    }
+  },
+  "blogCategories": [
+    {
+      "slug": "speed-basics",
+      "name": "Speed Basics",
+      "description": "Plain-English explanations of speed, latency and bandwidth."
+    },
+    {
+      "slug": "wifi-troubleshooting",
+      "name": "WiFi & Troubleshooting",
+      "description": "Find out why your connection is slow and how to fix it."
+    },
+    {
+      "slug": "tips-guides",
+      "name": "Tips & Guides",
+      "description": "Practical, step-by-step guides to get more from your internet."
+    }
+  ],
   "nav": [
-    { "label": "Speed Test", "href": "/speed-test/" },
-    { "label": "Ping Test", "href": "/ping-test/" },
-    { "label": "WiFi Guide", "href": "/wifi-speed-guide/" },
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Contact", "href": "/contact/" }
+    {
+      "label": "Speed Test",
+      "href": "/speed-test/"
+    },
+    {
+      "label": "Ping Test",
+      "href": "/ping-test/"
+    },
+    {
+      "label": "WiFi Guide",
+      "href": "/wifi-speed-guide/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
   ]
 }

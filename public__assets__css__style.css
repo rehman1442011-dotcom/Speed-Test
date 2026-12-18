@@ -249,3 +249,7 @@ tr:last-child td { border-bottom: 0; }
 .center-actions { text-align: center; margin-top: 1.5rem; }
 .main-col .card-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .main-col .st-card { max-width: none; margin-inline: 0; }
+
+/* ---------- 15. Custom banner units (size is set by ads.js; hidden until a unit fits the screen) ---------- */
+.ad-custom .ad-frame-wrap { margin-inline: auto; overflow: hidden; }
+.ad-custom .ad-frame-wrap iframe { display: block; border: 0; max-width: none; }

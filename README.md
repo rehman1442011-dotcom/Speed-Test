@@ -8,7 +8,7 @@ A fast, SEO-ready internet speed test website. Plain HTML, CSS and vanilla JavaS
 * Pages: Home, Speed Test, Ping Test, WiFi Speed Guide, About, Contact, Privacy Policy, Terms, Blog (3 categories, 5 articles), 404.
 * Dark and light themes, animated gauge, live progress, history in the visitor's browser.
 * SEO: unique titles and descriptions, canonical URLs, Open Graph and Twitter tags, JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, WebApplication, FAQPage, Article), sitemap.xml, robots.txt.
-* Ads: header, sidebar, in-content and footer slots (placeholders, off, or Google AdSense). Ads never load or refresh during a test.
+* Ads: header, sidebar, in-content and footer slots (placeholders, off, Google AdSense, or a custom ad-network banner). The site never starts loading or refreshing ads while a test is running.
 
 ---
 
@@ -163,15 +163,18 @@ Do these once after going live:
 
 * `placeholder` (default): labeled dashed boxes so you can review the layout.
 * `off`: no ad slots at all.
+* `custom` (**currently active**): an ad-network banner snippet. It is configured under `ads.custom.units` in `site.config.json`. Each unit has the network's `key`, the `scriptSrc` of its invoke script, its `width` and `height`, the `slots` it fills (`header`, `footer`, ...) and an optional `minWidth` / `maxWidth` (screen width in pixels). The current unit is a 728x90 banner for header and footer on screens 768 px wide or more. On smaller screens it is hidden, because a 728 px banner does not fit a phone and scaling it down is not allowed by most networks. To earn on phones, create a 320x50 (or 300x250) placement in your ad network, then add a second unit with its own key, `"width": 320, "height": 50, "maxWidth": 767` and the same slots. The banner runs inside a sandboxed iframe so the ad script cannot touch the site; if your network needs more access, set `"sandbox": false` in `ads.custom`.
 * `adsense`: fill in `adsenseClient` (your public `ca-pub-...` ID) and one slot ID each under `slots`. A slot without an ID is simply not rendered. Also create `public/ads.txt` with the line Google gives you.
 
 How ads are kept away from the test:
 
-* Slots have fixed reserved heights, so nothing moves while a test runs.
+* Slots have fixed reserved heights, so nothing moves while a test runs. This site never refreshes ads; what the ad network's own script does inside its iframe is outside our control, so watch for aggressive ad formats from any network.
 * The AdSense script loads only after the page has finished loading and the browser is idle, and **if a test is running it waits until the test ends** (`public/assets/js/ads.js`). Ads are never refreshed.
 * The sidebar ad exists only where there is a sidebar (wide screens). The test card itself never has an ad inside or touching it.
 
-Before enabling ads, note: AdSense needs a consent solution for visitors in the EEA, UK and Switzerland (a Google-certified CMP). That is not included. The strict CSP is not emitted in `adsense` mode, because ad networks load many third-party scripts; add your own CSP once you know which hosts your ad setup needs.
+Which pages show ads is set per page: `"noAds": true` in a page's `{{meta}}` block removes all slots (used on About, Contact, Privacy, Terms and 404), and `"adSlots": ["footer"]` keeps only the listed slots (used on Home).
+
+Before enabling ads, note: AdSense needs a consent solution for visitors in the EEA, UK and Switzerland (a Google-certified CMP). That is not included. The strict CSP is not emitted in `adsense` or `custom` mode, because ad networks load third-party scripts; add your own CSP once you know which hosts your ad setup needs.
 
 ## 8. Adding blog articles
 
